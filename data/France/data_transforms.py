@@ -8,7 +8,7 @@ import torch.nn.functional as F
 from torchvision import transforms, utils
 from copy import deepcopy
 import random
-from deepsat.utils.config_files_utils import get_params_values
+from DeepSatModels.utils.config_files_utils import get_params_values
 from scipy import ndimage
 
 

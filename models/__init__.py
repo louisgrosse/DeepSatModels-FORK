@@ -1,9 +1,9 @@
-from deepsat.models.UNet3D.unet3d import UNet3D
-from deepsat.models.UNet3D.unet3df import UNet3D_CSCL
-# from deepsat.models.CropTypeMapping.models import FCN_CRNN
-from deepsat.models.BiConvRNN.biconv_rnn import BiRNNSequentialEncoder
-from deepsat.models.TSViT.TSViTdense import TSViT
-from deepsat.models.TSViT.TSViTcls import TSViTcls
+from DeepSatModels.models.UNet3D.unet3d import UNet3D
+from DeepSatModels.models.UNet3D.unet3df import UNet3D_CSCL
+# from DeepSatModels.models.CropTypeMapping.models import FCN_CRNN
+from DeepSatModels.models.BiConvRNN.biconv_rnn import BiRNNSequentialEncoder
+from DeepSatModels.models.TSViT.TSViTdense import TSViT
+from DeepSatModels.models.TSViT.TSViTcls import TSViTcls
 
 def get_model(config, device):
     model_config = config['MODEL']

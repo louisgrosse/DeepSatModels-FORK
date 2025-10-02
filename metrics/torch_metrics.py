@@ -1,5 +1,5 @@
 import torch
-from deepsat.metrics.numpy_metrics import get_classification_metrics
+from DeepSatModels.metrics.numpy_metrics import get_classification_metrics
 import numpy as np
 
 

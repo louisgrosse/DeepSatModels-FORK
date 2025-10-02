@@ -4,7 +4,7 @@ import torch
 import torch.nn.functional as F
 from torch.autograd import Variable
 import torch.nn as nn
-from deepsat.utils.config_files_utils import get_params_values
+from DeepSatModels.utils.config_files_utils import get_params_values
 from copy import deepcopy
 
 

@@ -1,10 +1,10 @@
 # code from https://github.com/TUM-LMF/MTLCC-pytorch/blob/master/src/models/sequenceencoder.py
 import torch
 import torch.nn
-from deepsat.models.BiConvRNN.conv_lstm import ConvLSTMCell, ConvLSTM
-from deepsat.models.BiConvRNN.conv_gru import ConvGRU
+from DeepSatModels.models.BiConvRNN.conv_lstm import ConvLSTMCell, ConvLSTM
+from DeepSatModels.models.BiConvRNN.conv_gru import ConvGRU
 import torch.nn.functional as F
-from deepsat.utils.config_files_utils import get_params_values
+from DeepSatModels.utils.config_files_utils import get_params_values
 
 
 class BiRNNSequentialEncoderClassifier(torch.nn.Module):

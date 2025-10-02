@@ -5,7 +5,7 @@ import torch.nn.functional as F
 from torchvision import transforms
 from copy import deepcopy
 import random
-from deepsat.utils.config_files_utils import get_params_values
+from DeepSatModels.utils.config_files_utils import get_params_values
 from scipy import ndimage
 
 
@@ -196,31 +196,32 @@ class Rescale(object):
 
 # 6
 class TileDates(object):
-    """
-    Tile a 1d array to height (H), width (W) of an image.
-    items in  : x10, x20, x60, day, year, labels
-    items out : x10, x20, x60, day, year, labels
-    """
-
-    def __init__(self, H, W, doy_bins=None):
-        assert isinstance(H, (int,))
-        assert isinstance(W, (int,))
+    def __init__(self, H, W, max_seq_len=None, doy_bins=None):
         self.H = H
         self.W = W
         self.doy_bins = doy_bins
+        self.max_seq_len = max_seq_len
 
     def __call__(self, sample):
-        doy = self.repeat(sample['doy'], binned=self.doy_bins is not None)
-        sample['inputs'] = torch.cat((sample['inputs'], doy), dim=1)
-        del sample['doy']
+        doy = sample["doy"]  # [T] tensor
+        T = doy.shape[0]
+
+        # Cut or pad to fixed length
+        if self.max_seq_len is not None:
+            if T > self.max_seq_len:
+                doy = doy[:self.max_seq_len]
+            elif T < self.max_seq_len:
+                pad = torch.zeros(self.max_seq_len - T, dtype=doy.dtype)
+                doy = torch.cat([doy, pad], dim=0)
+
+        # Tile spatially: [T, H, W, 1]
+        doy = doy.unsqueeze(-1).unsqueeze(-1).unsqueeze(-1)  # [T,1,1,1]
+        doy = doy.repeat(1, self.H, self.W, 1)
+
+        sample["doy"] = doy
         return sample
-    
-    def repeat(self, tensor, binned=False):
-        if binned:
-            out = tensor.unsqueeze(1).unsqueeze(1).repeat(1, self.H, self.W, 1)#.permute(0, 2, 3, 1)
-        else:
-            out = tensor.repeat(1, self.H, self.W, 1).permute(3, 0, 1, 2)
-        return out
+
+
     
     
 # 7

@@ -3,7 +3,7 @@ from torch import nn, einsum
 import torch.nn.functional as F
 from einops import rearrange, repeat
 from einops.layers.torch import Rearrange
-from deepsat.models.TSViT.module import Attention, PreNorm, FeedForward
+from DeepSatModels.models.TSViT.module import Attention, PreNorm, FeedForward
 import numpy as np
 
 
