@@ -196,23 +196,14 @@ class Rescale(object):
 
 # 6
 class TileDates(object):
-    def __init__(self, H, W, max_seq_len=None, doy_bins=None):
+    def __init__(self, H, W, doy_bins=None):
         self.H = H
         self.W = W
         self.doy_bins = doy_bins
-        self.max_seq_len = max_seq_len
 
     def __call__(self, sample):
         doy = sample["doy"]  # [T] tensor
         T = doy.shape[0]
-
-        # Cut or pad to fixed length
-        if self.max_seq_len is not None:
-            if T > self.max_seq_len:
-                doy = doy[:self.max_seq_len]
-            elif T < self.max_seq_len:
-                pad = torch.zeros(self.max_seq_len - T, dtype=doy.dtype)
-                doy = torch.cat([doy, pad], dim=0)
 
         # Tile spatially: [T, H, W, 1]
         doy = doy.unsqueeze(-1).unsqueeze(-1).unsqueeze(-1)  # [T,1,1,1]
